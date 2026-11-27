@@ -22,6 +22,6 @@ export const FAQ = [
   },
   {
     q: "Is the job board contract live?",
-    a: "Not yet. It is written and tested (unit, fuzz, invariant and fork tests against the real USDG), and the owner deploys it. Until then the board runs in practice mode on play money with the same rules.",
+    a: "Yes. FroniqJobBoard is live on Robinhood Chain at 0xa2d455f72a320bfe3ae40067d8067f2691f82c37, with a 1 % fee taken only when a runner is paid. It is written and tested (unit, fuzz, invariant and fork tests against the real USDG). The practice board on play money keeps the same rules.",
   },
 ];

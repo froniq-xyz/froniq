@@ -101,7 +101,7 @@ export default function MethodPage() {
             <li>· No attested hardware: the server and your browser run ordinary code. The second run in your browser is independent of our server, not of our code.</li>
             <li>· No language model is used anywhere in a rerun or a report.</li>
             <li>· Reports are stored for 30 days by hash (kv store when configured, else one server&apos;s memory). Keep the JSON you care about.</li>
-            <li>· The job board contract is written and tested; it is {boardLive() ? "live" : "not deployed yet"}. Bounties move real USDG once it is: read the rules below first.</li>
+            <li>· The job board contract is written and tested; it is {boardLive() ? "live" : "not deployed yet"}. {boardLive() ? "Bounties move real USDG" : "Bounties move real USDG once it is"}: read the rules below first.</li>
           </ul>
         </section>
 

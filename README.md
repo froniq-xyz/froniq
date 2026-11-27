@@ -10,8 +10,8 @@ This repository is the working code behind https://froniq.xyz.
 
 - **What runs today.** One benchmark, for real: the k-nearest-neighbour test accuracies published with the "Optical Recognition of Handwritten Digits" dataset (E. Alpaydin, C. Kaynak, 1998, UCI Machine Learning Repository, DOI 10.24432/C50P49). Pick one of the eleven published numbers and a tolerance; the job checks both data files against pinned sha256 hashes, reruns the classifier with fixed tie rules, compares, and writes a report. The same code runs on the server and in your browser, and the two result hashes are compared.
 - **What our rerun found.** k = 1 gives 1,761 of 1,797 test digits = 97.9967 %, against the published 98.00 %. Nine of the eleven published numbers land within ±0.50 percentage points; k = 2 and k = 4 land just outside. The dataset authors say they trained on half of the training file in their experiments, and the published table does not say which rows; this rerun uses all 3,823 and every report says so.
-- **The job board.** `FroniqJobBoard` escrows a USDG bounty per job, records the runner's report hash and number, computes the verdict, takes an optional second-runner confirmation, and pays or refunds by fixed rules. It is written and tested but **not deployed yet**; the site runs a practice board with the same rules on play money until it is.
-- **Live data.** Block, gas, the Chainlink ETH/USD feed and the USDG token (supply and code) are read from Robinhood Chain through the site's own rate-limited relay. Jobs are read from the contract once it is deployed.
+- **The job board.** `FroniqJobBoard` escrows a USDG bounty per job, records the runner's report hash and number, computes the verdict, takes an optional second-runner confirmation, and pays or refunds by fixed rules. It is written and tested and live on Robinhood Chain at `0xa2d455f72a320bfe3ae40067d8067f2691f82c37` (1 % fee, verified source on Blockscout); the practice board with the same rules on play money stays available.
+- **Live data.** Block, gas, the Chainlink ETH/USD feed and the USDG token (supply and code) are read from Robinhood Chain through the site's own rate-limited relay. Jobs are read from the live job board contract.
 - **Planned, not built.** Intake of other papers, code and datasets; more benchmarks; attested hardware; a dispute process; confirmer reputation; token features.
 - **What nothing here claims.** A rerun is not peer review, and a number outside tolerance is not a finding of misconduct. No language model is used anywhere in a rerun or a report. No promised value for $FRONIQ.
 
@@ -50,7 +50,7 @@ The fork tests need a Robinhood Chain RPC: `forge test --match-contract Fork --f
 
 ### What was checked for this snapshot
 
-2026-11-27 (UTC), Node.js 25.8.2, forge 1.5.1: `npm run typecheck` exit 0; `npm test` 44 pass / 0 fail (full reruns of claims k1 and k2 on the pinned data, tie rules, hash stability, tampered-report detection, reason-bit parity with the Solidity source, practice board payouts, storage, relay, rate limits, verify-deployment); `npm run build` 17 routes; `forge test` 38 unit, hostile-token and fuzz tests + 5 invariant tests passed (1,024 fuzz runs, 64 x 48 invariant calls); 3 fork tests passed against Robinhood Chain with the real USDG. An end-to-end run on an anvil fork of Robinhood Chain (chain id 4663) passed 7 of 7 steps with injected wallets: wallet dialog and network add, navbar width at 360 / 390 / 1440, a funder posted a 5 USDG bounty (real USDG bought on the real pool), a runner claimed and submitted a server rerun, a second runner confirmed with a rerun in its own browser, the job was released after the review window with credits of 4.40 / 0.50 / 0.10 USDG, and the runner withdrew; deployment gas 2,974,757. `verify-deployment` printed MATCH for the fork deployment and MISMATCH for a token address. Not run: anything on mainnet (the contract is not deployed).
+2026-11-27 (UTC), Node.js 25.8.2, forge 1.5.1: `npm run typecheck` exit 0; `npm test` 44 pass / 0 fail (full reruns of claims k1 and k2 on the pinned data, tie rules, hash stability, tampered-report detection, reason-bit parity with the Solidity source, practice board payouts, storage, relay, rate limits, verify-deployment); `npm run build` 17 routes; `forge test` 38 unit, hostile-token and fuzz tests + 5 invariant tests passed (1,024 fuzz runs, 64 x 48 invariant calls); 3 fork tests passed against Robinhood Chain with the real USDG. An end-to-end run on an anvil fork of Robinhood Chain (chain id 4663) passed 7 of 7 steps with injected wallets: wallet dialog and network add, navbar width at 360 / 390 / 1440, a funder posted a 5 USDG bounty (real USDG bought on the real pool), a runner claimed and submitted a server rerun, a second runner confirmed with a rerun in its own browser, the job was released after the review window with credits of 4.40 / 0.50 / 0.10 USDG, and the runner withdrew; deployment gas 2,974,757. `verify-deployment` printed MATCH for the fork deployment and MISMATCH for a token address. Deployment check 2026-11-27: `verify-deployment` MATCH against the mainnet job board (runtime with its fee immutables and creation input, fee 100 bps). Not run: bounties on mainnet.
 
 ## Look at the site
 
@@ -66,7 +66,7 @@ Open http://localhost:6920. Everything works with no configuration: reruns, repo
 
 | Contract | Address | Explorer |
 |---|---|---|
-| FroniqJobBoard (with the internal library FroniqBountyMath) | not deployed yet | — |
+| FroniqJobBoard (with the internal library FroniqBountyMath) | `0xa2d455f72a320bfe3ae40067d8067f2691f82c37` | [Blockscout](https://robinhoodchain.blockscout.com/address/0xa2d455f72a320bfe3ae40067d8067f2691f82c37) |
 
 A funder posts a job: bounty token and amount, claim hash, job spec hash, the claimed value, the tolerance, an agreement margin, an open window, a run window, an optional second-run share (up to 30 %) with its window, a review window and optionally one named runner. A runner claims it and submits the report hash and the number it got; the board computes the verdict (within / outside tolerance, or not run). With a second run asked, a third address confirms with its own report and earns its share whatever it finds; agreement gives Confirmed, disagreement Contested. The funder may accept; otherwise the clock releases (to the runner) or settles (a contested job: confirmer paid, the rest refunded). Cancel, expiry and lapsed claims refund the funder. Payouts are credits withdrawn by their owner. The fee is fixed at deployment, at most 3 %, and taken only when a runner is paid. No owner or admin, no upgrade, not payable; fee-on-transfer tokens are refused; every refusal has a view that returns reason bits before anyone signs (`checkPost`, `checkStep`).
 
@@ -74,6 +74,12 @@ A funder posts a job: bounty token and amount, claim hash, job spec hash, the cl
 
 ```
 npm run verify-deployment -- --board <address> --board-tx <creation tx>
+```
+
+For the live job board:
+
+```
+npm run verify-deployment -- --board 0xa2d455f72a320bfe3ae40067d8067f2691f82c37 --board-tx 0xa1e8dab2fb56ad9fe833eb708a4c53082c7b870ee62662e2c0ce628e22c7bd72
 ```
 
 The script reads the fee settings from the contract, compares the bytecode on Robinhood Chain with the build in this repository, checks the creation transaction, and prints MATCH or the first difference.
