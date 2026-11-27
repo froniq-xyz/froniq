@@ -2,7 +2,6 @@
 export function PageHead({ kicker, title, lead, children }: { kicker: string; title: React.ReactNode; lead?: React.ReactNode; children?: React.ReactNode }) {
   return (
     <section className="relative overflow-hidden pb-8 pt-14 sm:pt-16">
-      <div className="glow-tl" aria-hidden="true" />
       <div className="wrap relative hero-in">
         <span className="pill" style={{ "--i": 0 } as React.CSSProperties}>
           {kicker}

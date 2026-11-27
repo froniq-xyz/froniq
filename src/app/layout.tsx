@@ -37,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <JsonLd data={siteLd} />
+        <div className="glow-page" aria-hidden="true" />
         <WalletProvider>
           <WalletModalProvider>
             <SiteHeader />

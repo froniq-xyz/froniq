@@ -49,7 +49,6 @@ export default async function Home() {
 
       {/* ------------------------------------------------------------------ hero */}
       <section className="relative overflow-hidden pb-6 pt-14 sm:pt-20" data-testid="hero">
-        <div className="glow-tl" aria-hidden="true" />
         <div className="wrap relative grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
           <div className="hero-in min-w-0">
             <div className="flex flex-wrap items-center gap-2" style={I(0)}>

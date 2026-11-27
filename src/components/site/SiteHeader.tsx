@@ -20,7 +20,7 @@ export function SiteHeader() {
       <header className="hd">
         <div className="wrap">
           <div className="hd-bar">
-            <Link href="/" aria-label="Froniq home" className="shrink-0">
+            <Link href="/" aria-label="Froniq home" className="flex shrink-0 items-center">
               <Wordmark size={19} />
             </Link>
             <nav aria-label="Main" className="hd-nav">

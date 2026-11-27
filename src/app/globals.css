@@ -70,6 +70,8 @@
     scroll-behavior: smooth;
   }
   body {
+    position: relative;
+    isolation: isolate;
     background: var(--ground);
     color: var(--ink);
     font-family: var(--font-sans);
@@ -144,16 +146,25 @@
   }
 
   /* ---------- page glow (the reference's green light, top left) ---------- */
-  .glow-tl {
+  .glow-page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1100px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .glow-page::before {
+    content: "";
     position: absolute;
     left: -220px;
     top: -260px;
     width: 760px;
     height: 760px;
-    pointer-events: none;
     background: radial-gradient(closest-side, rgba(14, 140, 40, 0.55), rgba(2, 92, 5, 0.18) 55%, transparent 75%);
     filter: blur(10px);
-    z-index: 0;
   }
 
   /* ---------- header: one bordered bar ---------- */
@@ -240,23 +251,16 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
+    line-height: 1;
     font-family: var(--font-display);
     font-weight: 600;
     letter-spacing: -0.02em;
     white-space: nowrap;
   }
-  .wm .tile {
-    display: inline-grid;
-    place-items: center;
-    border-radius: 9px;
-    background: linear-gradient(160deg, #1fb862, #0b7a3a);
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset, 0 6px 18px -6px var(--acc-glow);
-    overflow: hidden;
-  }
-  .wm .tile img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  .wm .mk {
+    display: block;
+    flex: none;
+    object-fit: contain;
   }
   .wm .q {
     color: var(--acc);
@@ -1451,7 +1455,7 @@
   .btn-acc::after {
     animation: fq-sheen 6s var(--ease) infinite;
   }
-  .glow-tl,
+  .glow-page::before,
   .breathe {
     animation: fq-breathe 6s ease-in-out infinite;
   }
