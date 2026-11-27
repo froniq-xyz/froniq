@@ -42,7 +42,7 @@ export const BRAND = {
   x: `https://x.com/${X_HANDLE}`,
   xHandle: `@${X_HANDLE}`,
   // Public source repository: not created yet, so every GitHub link stays hidden.
-  github: "https://github.com/",
+  github: "https://github.com/froniq-xyz/froniq",
   ca: CA,
 } as const;
 
