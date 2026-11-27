@@ -3,7 +3,7 @@
 // and every explorer link derive from it. Anything that is not a 0x + 40 hex address is treated as "not launched yet".
 
 /** Contract address of $FRONIQ on Robinhood Chain. "TBA" until the token exists. */
-const CA: string = "TBA";
+const CA: string = "0xace0e2fd4a5a2b13fb17ebc6b67d692845569041";
 
 /**
  * True once the domain points at this deployment. While false, the production *.vercel.app host is served as is (kept
